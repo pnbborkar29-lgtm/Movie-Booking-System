@@ -9,13 +9,29 @@ export class MoviesService {
     constructor(
         @InjectRepository(Movie)
         private readonly movieRepository: Repository<Movie>,
-    ) {}
+    ) { }
 
-    async create(createMovieDto: CreateMovieDto){
+    async create(createMovieDto: CreateMovieDto) {
         const movie = this.movieRepository.create(createMovieDto);
 
         return this.movieRepository.save(movie)
     }
 
-    
+    async findAll() {
+        return this.movieRepository.find({
+            order: {
+                createdAt: 'DESC',
+            }
+        })
+    }
+
+    async findOne(id: number) {
+        return this.movieRepository.findOne({
+            where: { id },
+        })
+    }
+
+    async remove(id: number) {
+        return this.movieRepository.delete(id);
+    }
 }
