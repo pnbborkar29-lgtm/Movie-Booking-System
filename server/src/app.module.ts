@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MoviesModule } from './movies/movies.module';
+import { TheatresModule } from './theatres/theatres.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -26,7 +27,8 @@ import { MoviesModule } from './movies/movies.module';
     })
   }),
 
-  MoviesModule
+  MoviesModule,
+  TheatresModule
   ],
 })
 export class AppModule {}
