@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Movie } from './entities/movie.entity';
 import { Repository } from 'typeorm';
 import { CreateMovieDto } from './dto/create-movie.dto';
+import { UpdateMovieDto } from './dto/update-movie.dto';
 
 @Injectable()
 export class MoviesService {
@@ -28,6 +29,14 @@ export class MoviesService {
     async findOne(id: number) {
         return this.movieRepository.findOne({
             where: { id },
+        })
+    }
+
+    async update(id: number, updateMovieDto: UpdateMovieDto){
+        await this.movieRepository.update(id, updateMovieDto);
+
+        return this.movieRepository.findOne({
+            where: {id},
         })
     }
 
